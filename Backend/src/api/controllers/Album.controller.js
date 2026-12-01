@@ -133,6 +133,85 @@ const postAlbum = async (req, res, next) => {
   }
 };
 
+// Actualizar Album
+const putAlbum = async (req, res) => {
+  try {
+    // Verificar que el usuario esté autenticado
+    if (!req.user || !req.user.id) {
+      return res.status(401).json({ message: "Autenticación requerida" });
+    }
+
+    const albumId = req.params.id;  // ID del álbum que se desea actualizar
+    const { title, description, isPublic } = req.body;
+
+    // Verificar que el álbum exista
+    const album = await Album.findById(albumId).populate("photos");
+    if (!album) {
+      return res.status(404).json({ message: "Álbum no encontrado" });
+    };
+
+    // Objeto con los datos a actualizar (solo los que están presentes)
+    const updateData = {};
+    // Solo actualiza los campos que están presentes
+    if (title) updateData.title = title;
+    if (description) updateData.description = description;
+    if (typeof isPublic !== 'undefined') updateData.isPublic = isPublic;
+
+    // Actualizar imagen de portada
+    if (req.files && req.files.imgUrl && req.files.imgUrl[0]) {
+      // Si se subió una nueva imagen, actualizamos el campo imgUrl
+      updateData.imgUrl = req.files.imgUrl[0].path;
+      if (album.imgUrl && album.imgUrl !== updateData.imgUrl) {
+        await deleteImgCloudinary(album.imgUrl);
+      }
+    };
+
+    // Manejar actualización de photos
+    if (req.files && req.files.photos && req.files.photos.length > 0) {
+      const newPhotoPaths = req.files.photos.map(file => file.path);
+
+      // Crear nuevos documentos de "photos" usando insertMany
+      const newPhotos = await Photo.insertMany(
+        newPhotoPaths.map(path => ({ url: path, album: albumId }))
+      );
+
+      // Obtener los IDs de las nuevas fotos
+      const newPhotoIds = newPhotos.map(photo => photo._id.toString());
+
+      // Crear un conjunto para evitar duplicados
+      const combinedPhotos = new Set([
+        ...album.photos.map(photo => photo.toString()), // Fotos existentes en el álbum
+        ...newPhotoIds // Nuevas fotos subidas
+      ]);
+
+      console.log('Fotos combinadas:', combinedPhotos);
+
+      // Convertir el conjunto de nuevo a un array y agregarlo a updateData
+      updateData.photos = Array.from(combinedPhotos);
+    } else if (album.photos) {
+      // Si no se subieron nuevas fotos, mantenemos las fotos existentes
+      updateData.photos = album.photos;
+    }
+
+    // Actualizar el álbum y verificar que el usuario sea el propietario
+    const updatedAlbum = await Album.findOneAndUpdate(
+      { _id: albumId, owner: req.user.id }, // Verifica que el usuario sea el propietario
+      { $set: updateData }, // Campos a actualizar
+      { new: true } // Devuelve el álbum actualizado
+    ).populate("photos");
+
+    if (!updatedAlbum) {
+      return res.status(404).json({ message: "Álbum no encontrado o no tienes permisos para actualizarlo" });
+    }
+
+    return res.status(200).json({ message: "Álbum actualizado exitosamente", album: updatedAlbum });
+  }
+  catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error al actualizar el álbum" });
+  }
+};
+
 // Compartir Album
 const shareAlbum = async (req, res) => {
   try {
@@ -194,56 +273,6 @@ const getSharedAlbums = async (req, res, next) => {
   catch (error) {
     console.error(error);
     return res.status(500).json({ message: "Error al obtener los albums compartidos" });
-  }
-};
-
-// Actualizar Album
-const putAlbum = async (req, res) => {
-  try {
-    /*  // Verificar que el usuario esté autenticado
-     if (!req.user || !req.user.id) {
-       return res.status(401).json({ message: "Autenticación requerida" });
-     } */
-
-    const albumId = req.params.id;  // ID del álbum que se desea actualizar
-    const { title, description, isPublic } = req.body;
-
-    // Verificar que el álbum exista
-    const album = await Album.findById(albumId);
-    if (!album) {
-      return res.status(404).json({ message: "Álbum no encontrado" });
-    };
-
-    // Objeto con los datos a actualizar (solo los que están presentes)
-    const updateData = {};
-
-    // Solo actualiza los campos que están presentes
-    if (title) updateData.title = title;
-    if (description) updateData.description = description;
-    if (typeof isPublic !== 'undefined') updateData.isPublic = isPublic;
-
-    // Si se subió una nueva portada (archivo)
-    if (req.file) {
-      updateData.imgUrl = req.file.path;
-    }
-
-    // Actualizar el álbum y verificar que el usuario sea el propietario
-    const updatedAlbum = await Album.findOneAndUpdate(
-      { _id: albumId/* , owner: req.user.id */ }, // Verifica que el usuario sea el propietario
-      { $set: updateData }, // Campos a actualizar
-      { new: true } // Devuelve el álbum actualizado
-    );
-    console.log(updatedAlbum); //
-
-    if (!updatedAlbum) {
-      return res.status(404).json({ message: "Álbum no encontrado o no tienes permisos para actualizarlo" });
-    }
-
-    return res.status(200).json({ message: "Álbum actualizado exitosamente", album: updatedAlbum });
-  }
-  catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Error al actualizar el álbum" });
   }
 };
 
