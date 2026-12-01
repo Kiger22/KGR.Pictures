@@ -23,8 +23,8 @@ albumRoutes.get("/owner/:owner", getAlbumByOwner);
 albumRoutes.get("/ispublic/:isPublic?", [isAuth], getAlbumIsPublic);
 albumRoutes.get("/shared", [isAuth], getSharedAlbums);
 albumRoutes.post("/", [isAuth], upload("albumPhotos").single("imgUrl"), postAlbum);
+albumRoutes.put("/:id", [isAuth], upload("albumPhotos").fields([{ name: 'imgUrl', maxCount: 1 }, { name: 'photos', maxCount: 10 }]), putAlbum);
 albumRoutes.put("/:albumId/share", shareAlbum);
-albumRoutes.put("/:id", [isAuth], upload("albumPhotos").single("imgUrl"), putAlbum);
 albumRoutes.delete("/:id", [isAuth], deleteAlbum);
 
 
