@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>KGR.Pictures Mockup</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Paleta específica para KGR.Pictures - Tono fotográfico */
+      --bg: #fafafa;
+      --bg-elevated: #ffffff;
+      --fg: #1a1a2e;
+      --fg-muted: #6b7280;
+      --accent: #d97706;        /* Ámbar fotográfico */
+      --accent-hover: #b45309;
+      --accent-light: #fef3c7;
+      --border: #e5e7eb;
+      --border-hover: #d1d5db;
+      --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      --card-shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f172a;
+        --bg-elevated: #1e293b;
+        --fg: #f8fafc;
+        --fg-muted: #94a3b8;
+        --accent: #fbbf24;
+        --accent-hover: #f59e0b;
+        --accent-light: #422006;
+        --border: #334155;
+        --border-hover: #475569;
+        --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+        --card-shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f172a;
+      --bg-elevated: #1e293b;
+      --fg: #f8fafc;
+      --fg-muted: #94a3b8;
+      --accent: #fbbf24;
+      --accent-hover: #f59e0b;
+      --accent-light: #422006;
+      --border: #334155;
+      --border-hover: #475569;
+      --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+      --card-shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', system-ui, sans-serif;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      padding-block: 2rem;
+    }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; text-wrap: balance; }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .bg-elevated { background: var(--bg-elevated); }
+    .text-muted { color: var(--fg-muted); }
+    .border-subtle { border-color: var(--border); }
+    .shadow-card { box-shadow: var(--card-shadow); }
+    .shadow-card-hover { box-shadow: var(--card-shadow-hover); }
+    .rounded-card { border-radius: var(--radius); }
+    .rounded-sm { border-radius: var(--radius-sm); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--fg);
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--fg);
+      transition: all 0.2s ease;
+    }
+    .btn-ghost:hover { background: var(--accent-light); color: var(--accent); }
+    .input-field {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      transition: all 0.2s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+    .input-field::placeholder { color: var(--fg-muted); }
+    .photo-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    @media (max-width: 640px) { .photo-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
+    .aspect-photo { aspect-ratio: 4/3; }
+    .aspect-square { aspect-ratio: 1/1; }
+    .aspect-cover { object-fit: cover; }
+    .transition-smooth { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .focus-ring:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+    /* Animaciones */
+    @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slide-in { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 var(--accent-light); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+    .animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+    .animate-slide-in { animation: slide-in 0.4s ease-out forwards; }
+    .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+    .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+    .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+    .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+    .stagger-5 { animation-delay: 0.5s; opacity: 0; }
+    .stagger-6 { animation-delay: 0.6s; opacity: 0; }
+    /* Modal backdrop */
+    .modal-backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); }
+    /* Toast */
+    @keyframes toast-in { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+    .toast { animation: toast-in 0.3s ease-out; }
+    /* Upload zone */
+    .upload-zone { border: 2px dashed var(--border); transition: all 0.2s ease; }
+    .upload-zone:hover, .upload-zone.active { border-color: var(--accent); background: var(--accent-light); }
+    /* Navbar sticky */
+    .navbar-sticky { top: env(safe-area-inset-top, 0px); }
+    body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg-elevated); border-bottom: 1px solid var(--border); }
+    /* Photo card hover */
+    .photo-card { position: relative; overflow: hidden; }
+    .photo-card .photo-overlay { opacity: 0; transition: opacity 0.3s ease; }
+    .photo-card:hover .photo-overlay { opacity: 1; }
+    .photo-card img { transition: transform 0.3s ease; }
+    .photo-card:hover img { transform: scale(1.02); }
+    /* Empty state */
+    .empty-state { background: linear-gradient(135deg, var(--bg) 0%, var(--bg-elevated) 100%); }
+  </style>
+</head>
+<body>
+  <div class="min-h-screen">
+    <!-- NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 navbar-sticky bg-elevated/95 backdrop-blur-sm border-b border-subtle">
+      <nav class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2 font-display text-xl font-bold" style="color: var(--accent);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          <span>KGR.Pictures</span>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#" class="text-sm font-medium text-muted hover:text-[var(--fg)] transition-colors">Galería</a>
+          <a href="#" class="text-sm font-medium text-muted hover:text-[var(--fg)] transition-colors">Álbumes</a>
+          <a href="#" class="text-sm font-medium text-muted hover:text-[var(--fg)] transition-colors">Populares</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="md:hidden p-2 rounded-lg btn-ghost" aria-label="Menú">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <button class="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg btn-ghost text-sm font-medium">Iniciar sesión</button>
+          <button class="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg btn-primary text-sm font-medium">Registrarse</button>
+          <button class="md:hidden p-2 rounded-lg btn-primary" aria-label="Subir foto">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="pt-20">
+      <!-- HERO SECTION -->
+      <section class="max-w-7xl mx-auto px-4 py-16">
+        <div class="text-center max-w-3xl mx-auto animate-fade-in">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium" style="background: var(--accent-light); color: var(--accent);">
+            <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent)]"></span></span>
+            <span>Beta v0.1 - En desarrollo</span>
+          </span>
+          <h1 class="mt-6 text-4xl md:text-6xl font-bold font-display tracking-tight leading-tight">
+            Tu galería de fotos,<br><span style="color: var(--accent);">organizada y compartida</span>
+          </h1>
+          <p class="mt-6 text-lg md:text-xl text-muted max-w-2xl mx-auto leading-relaxed">
+            Crea álbumes, comparte recuerdos con amigos y descubre fotos increíbles.
+            Sube, organiza y revive tus mejores momentos en un solo lugar.
+          </p>
+          <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button class="btn-primary px-8 py-3 rounded-lg font-semibold text-base shadow-lg focus-ring">
+              Comenzar gratis
+            </button>
+            <button class="btn-ghost px-8 py-3 rounded-lg font-semibold text-base border border-subtle focus-ring">
+              Ver demo
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6" role="list">
+          <div class="bg-elevated rounded-card p-6 shadow-card border border-subtle animate-fade-in stagger-1" role="listitem">
+            <div class="text-3xl md:text-4xl font-bold font-display" style="color: var(--accent);">12.4K+</div>
+            <div class="mt-1 text-sm text-muted">Fotos subidas</div>
+          </div>
+          <div class="bg-elevated rounded-card p-6 shadow-card border border-subtle animate-fade-in stagger-2" role="listitem">
+            <div class="text-3xl md:text-4xl font-bold font-display" style="color: var(--accent);">3.2K+</div>
+            <div class="mt-1 text-sm text-muted">Álbumes creados</div>
+          </div>
+          <div class="bg-elevated rounded-card p-6 shadow-card border border-subtle animate-fade-in stagger-3" role="listitem">
+            <div class="text-3xl md:text-4xl font-bold font-display" style="color: var(--accent);">890+</div>
+            <div class="mt-1 text-sm text-muted">Usuarios activos</div>
+          </div>
+          <div class="bg-elevated rounded-card p-6 shadow-card border border-subtle animate-fade-in stagger-4" role="listitem">
+            <div class="text-3xl md:text-4xl font-bold font-display" style="color: var(--accent);">99.9%</div>
+            <div class="mt-1 text-sm text-muted">Uptime garantizado</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY PREVIEW -->
+      <section class="max-w-7xl mx-auto px-4 py-16">
+        <div class="flex items-center justify-between mb-8 animate-fade-in stagger-1">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold font-display">Explora la galería</h2>
+            <p class="mt-1 text-muted">Fotos recientes de la comunidad</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select class="input-field px-3 py-2 rounded-lg text-sm" aria-label="Filtrar por">
+              <option>Todas las fotos</option>
+              <option>Más recientes</option>
+              <option>Más likes</option>
+              <option>Públicas</option>
+            </select>
+            <button class="btn-ghost p-2 rounded-lg focus-ring" aria-label="Vista de cuadrícula">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+            </button>
+            <button class="btn-ghost p-2 rounded-lg focus-ring" aria-label="Vista de lista">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Photo Grid -->
+        <div class="grid photo-grid gap-4 scrollbar-thin" role="list">
+          <!-- Photo Card 1 -->
+          <article class="photo-card bg-elevated rounded-card overflow-hidden shadow-card border border-subtle transition-smooth hover:shadow-card-hover animate-fade-in stagger-1" role="listitem">
+            <div class="relative aspect-photo overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=450&fit=crop" alt="Puesta de sol en la montaña" class="w-full h-full aspect-cover" loading="lazy">
+              <div class="photo-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                <div class="w-full flex items-center justify-between">
+                  <div>
+                    <h3 class="font-semibold text-white">Atardecer en los Pirineos</h3>
+                    <p class="text-sm text-white/80">Álbum: Naturaleza</p>
+                  </div>
+                  <button class="p-2 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 transition-colors focus-ring" aria-label="Dar like">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="ml-1 text-sm font-medium">24</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=mountain" alt="Usuario" class="w-8 h-8 rounded-full border border-subtle">
+                  <span class="text-sm font-medium">photo_lover</span>
+                </div>
+                <span class="text-xs text-muted">Hace 2 horas</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Card 2 -->
+          <article class="photo-card bg-elevated rounded-card overflow-hidden shadow-card border border-subtle transition-smooth hover:shadow-card-hover animate-fade-in stagger-2" role="listitem">
+            <div class="relative aspect-photo overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=450&fit=crop" alt="Café y libro en mesa" class="w-full h-full aspect-cover" loading="lazy">
+              <div class="photo-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                <div class="w-full flex items-center justify-between">
+                  <div>
+                    <h3 class="font-semibold text-white">Mañana perfecta</h3>
+                    <p class="text-sm text-white/80">Álbum: Cotidiano</p>
+                  </div>
+                  <button class="p-2 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 transition-colors focus-ring" aria-label="Dar like">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span class="ml-1 text-sm font-medium">156</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=coffee" alt="Usuario" class="w-8 h-8 rounded-full border border-subtle">
+                  <span class="text-sm font-medium">coffee_diaries</span>
+                </div>
+                <span class="text-xs text-muted">Hace 5 horas</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Card 3 -->
+          <article class="photo-card bg-elevated rounded-card overflow-hidden shadow-card border border-subtle transition-smooth hover:shadow-card-hover animate-fade-in stagger-3" role="listitem">
+            <div class="relative aspect-photo overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=450&fit=crop" alt="Calle de ciudad por la noche" class="w-full h-full aspect-cover" loading="lazy">
+              <div class="photo-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                <div class="w-full flex items-center justify-between">
+                  <div>
+                    <h3 class="font-semibold text-white">Luces de la ciudad</h3>
+                    <p class="text-sm text-white/80">Álbum: Urbano</p>
+                  </div>
+                  <button class="p-2 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 transition-colors focus-ring" aria-label="Dar like">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="ml-1 text-sm font-medium">89</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=city" alt="Usuario" class="w-8 h-8 rounded-full border border-subtle">
+                  <span class="text-sm font-medium">urban_explorer</span>
+                </div>
+                <span class="text-xs text-muted">Ayer</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Card 4 -->
+          <article class="photo-card bg-elevated rounded-card overflow-hidden shadow-card border border-subtle transition-smooth hover:shadow-card-hover animate-fade-in stagger-4" role="listitem">
+            <div class="relative aspect-photo overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=450&fit=crop" alt="Bosque con niebla" class="w-full h-full aspect-cover" loading="lazy">
+              <div class="photo-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                <div class="w-full flex items-center justify-between">
+                  <div>
+                    <h3 class="font-semibold text-white">Bosque encantado</h3>
+                    <p class="text-sm text-white/80">Álbum: Naturaleza</p>
+                  </div>
+                  <button class="p-2 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 transition-colors focus-ring" aria-label="Dar like">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="ml-1 text-sm font-medium">67</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=forest" alt="Usuario" class="w-8 h-8 rounded-full border border-subtle">
+                  <span class="text-sm font-medium">nature_walker</span>
+                </div>
+                <span class="text-xs text-muted">Ayer</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Card 5 -->
+          <article class="photo-card bg-elevated rounded-card overflow-hidden shadow-card border border-subtle transition-smooth hover:shadow-card-hover animate-fade-in stagger-5" role="listitem">
+            <div class="relative aspect-photo overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&h=450&fit=crop" alt="Paisaje de playa" class="w-full h-full aspect-cover" loading="lazy">
+              <div class="photo-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                <div class="w-full flex items-center justify-between">
+                  <div>
+                    <h3 class="font-semibold text-white">Playa al amanecer</h3>
+                    <p class="text-sm text-white/80">Álbum: Viajes</p>
+                  </div>
+                  <button class="p-2 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 transition-colors focus-ring" aria-label="Dar like">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="ml-1 text-sm font-medium">203</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=beach" alt="Usuario" class="w-8 h-8 rounded-full border border-subtle">
+                  <span class="text-sm font-medium">beach_lover</span>
+                </div>
+                <span class="text-xs text-muted">Hace 2 días</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Card 6 -->
+          <article class="photo-card bg-elevated rounded-card overflow-hidden shadow-card border border-subtle transition-smooth hover:shadow-card-hover animate-fade-in stagger-6" role="listitem">
+            <div class="relative aspect-photo overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&h=450&fit=crop" alt="Moto en carretera" class="w-full h-full aspect-cover" loading="lazy">
+              <div class="photo-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                <div class="w-full flex items-center justify-between">
+                  <div>
+                    <h3 class="font-semibold text-white">Ruta en moto</h3>
+                    <p class="text-sm text-white/80">Álbum: Aventuras</p>
+                  </div>
+                  <button class="p-2 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 transition-colors focus-ring" aria-label="Dar like">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="ml-1 text-sm font-medium">45</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=bike" alt="Usuario" class="w-8 h-8 rounded-full border border-subtle">
+                  <span class="text-sm font-medium">road_tripper</span>
+                </div>
+                <span class="text-xs text-muted">Hace 3 días</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-8 text-center animate-fade-in">
+          <button class="btn-ghost px-6 py-3 rounded-lg font-medium border border-subtle focus-ring">
+            Cargar más fotos
+          </button>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="max-w-7xl mx-auto px-4 py-16 bg-elevated/50 border-y border-subtle">
+        <div class="text-center mb-12 animate-fade-in">
+          <h2 class="text-2xl md:text-3xl font-bold font-display">Todo lo que necesitas</h2>
+          <p class="mt-2 text-muted">Características diseñadas para fotógrafos</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Feature 1 -->
+          <article class="bg-elevated rounded-card p-6 shadow-card border border-subtle transition-smooth hover:shadow-card-hover animate-fade-in stagger-1">
+            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background: var(--accent-light); color: var(--accent);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Subida múltiple</h3>
+            <p class="text-muted text-sm leading-relaxed">Arrastra y suelta hasta 10 fotos a la vez. Procesamiento en Cloudinary con optimización automática.</p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="bg-elevated rounded-card p-6 shadow-card border border-subtle transition-smooth hover:shadow-card-hover animate-fade-in stagger-2">
+            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background: var(--accent-light); color: var(--accent);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Álbumes compartidos</h3>
+            <p class="text-muted text-sm leading-relaxed">Comparte álbumes con amigos o hazlos públicos. Control total sobre quién ve tus fotos.</p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="bg-elevated rounded-card p-6 shadow-card border border-subtle transition-smooth hover:shadow-card-hover animate-fade-in stagger-3">
+            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background: var(--accent-light); color: var(--accent);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Sistema de likes</h3>
+            <p class="text-muted text-sm leading-relaxed">Da like a tus fotos favoritas. Descubre las más populares y conecta con otros fotógrafos.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="max-w-7xl mx-auto px-4 py-16">
+        <div class="bg-elevated rounded-2xl p-8 md:p-12 text-center shadow-card border border-subtle animate-fade-in" style="background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--accent-light) 100%);">
+          <h2 class="text-2xl md:text-3xl font-bold font-display">¿Listo para compartir tus fotos?</h2>
+          <p class="mt-4 text-muted max-w-xl mx-auto">Únete a miles de fotógrafos que ya usan KGR.Pictures. Gratis para empezar.</p>
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button class="btn-primary px-8 py-3 rounded-lg font-semibold text-base shadow-lg focus-ring">
+              Crear mi cuenta
+            </button>
+            <button class="btn-ghost px-8 py-3 rounded-lg font-semibold text-base border border-subtle focus-ring">
+              Saber más
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-subtle py-12">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <a href="#" class="flex items-center gap-2 font-display text-xl font-bold" style="color: var(--accent);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              <span>KGR.Pictures</span>
+            </a>
+            <p class="mt-4 text-sm text-muted">Tu galería de fotos personal. Organiza, comparte y revive tus mejores momentos.</p>
+          </div>
+          <nav>
+            <h4 class="font-semibold mb-3">Producto</h4>
+            <ul class="space-y-2 text-sm text-muted">
+              <li><a href="#" class="hover:text-[var(--fg)] transition-colors">Galería</a></li>
+              <li><a href="#" class="hover:text-[var(--fg)] transition-colors">Álbumes</a></li>
+              <li><a href="#" class="hover:text-[var(--fg)] transition-colors">Populares</a></li>
+              <li><a href="#" class="hover:text-[var(--fg)] transition-colors">Precios</a></li>
+            </ul>
+          </nav>
+          <nav>
+            <h4 class="font-semibold mb-3">Empresa</h4>
+            <ul class="space-y-2 text-sm text-muted">
+              <li><a href="#" class="hover:text-[var(--fg)] transition-colors">Sobre nosotros</a></li>
+              <li><a href="#" class="hover:text-[var(--fg)] transition-colors">Blog</a></li>
+              <li><a href="#" class="hover:text-[var(--fg)] transition-colors">Carreras</a></li>
+              <li><a href="#" class="hover:text-[var(--fg)] transition-colors">Contacto</a></li>
+            </ul>
+          </nav>
+          <nav>
+            <h4 class="font-semibold mb-3">Legal</h4>
+            <ul class="space-y-2 text-sm text-muted">
+              <li><a href="#" class="hover:text-[var(--fg)] transition-colors">Privacidad</a></li>
+              <li><a href="#" class="hover:text-[var(--fg)] transition-colors">Términos</a></li>
+              <li><a href="#" class="hover:text-[var(--fg)] transition-colors">Cookies</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="pt-8 border-t border-subtle flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-sm text-muted">© 2024 KGR.Pictures. Todos los derechos reservados.</p>
+          <div class="flex items-center gap-6">
+            <a href="#" class="text-muted hover:text-[var(--fg)] transition-colors" aria-label="Twitter">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+            </a>
+            <a href="#" class="text-muted hover:text-[var(--fg)] transition-colors" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"></path></svg>
+            </a>
+            <a href="#" class="text-muted hover:text-[var(--fg)] transition-colors" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL LOGIN/REGISTER (Hidden by default) -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="min-h-full flex items-center justify-center p-4">
+      <div class="bg-elevated rounded-2xl shadow-xl w-full max-w-md animate-fade-in">
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 id="modal-title" class="text-2xl font-bold font-display">Iniciar sesión</h2>
+            <button id="closeModal" class="p-2 rounded-lg btn-ghost hover:bg-[var(--border)] focus-ring" aria-label="Cerrar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <div class="tabs mb-6 border-b border-subtle" role="tablist">
+            <button role="tab" aria-selected="true" class="tab-btn px-4 py-2 font-medium text-sm border-b-2" style="color: var(--accent); border-color: var(--accent);" data-tab="login">Entrar</button>
+            <button role="tab" aria-selected="false" class="tab-btn px-4 py-2 font-medium text-sm border-b-2 border-transparent text-muted hover:text-[var(--fg)]" data-tab="register">Registrarse</button>
+          </div>
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label for="email" class="block text-sm font-medium mb-1">Email</label>
+              <input type="email" id="email" class="input-field w-full px-4 py-2.5 rounded-lg text-sm" placeholder="tu@email.com" required>
+            </div>
+            <div>
+              <label for="password" class="block text-sm font-medium mb-1">Contraseña</label>
+              <input type="password" id="password" class="input-field w-full px-4 py-2.5 rounded-lg text-sm" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-primary w-full py-2.5 rounded-lg font-semibold focus-ring">Iniciar sesión</button>
+          </form>
+          <form id="registerForm" class="space-y-4 hidden">
+            <div>
+              <label for="regUsername" class="block text-sm font-medium mb-1">Usuario</label>
+              <input type="text" id="regUsername" class="input-field w-full px-4 py-2.5 rounded-lg text-sm" placeholder="tu_usuario" required>
+            </div>
+            <div>
+              <label for="regEmail" class="block text-sm font-medium mb-1">Email</label>
+              <input type="email" id="regEmail" class="input-field w-full px-4 py-2.5 rounded-lg text-sm" placeholder="tu@email.com" required>
+            </div>
+            <div>
+              <label for="regPassword" class="block text-sm font-medium mb-1">Contraseña</label>
+              <input type="password" id="regPassword" class="input-field w-full px-4 py-2.5 rounded-lg text-sm" placeholder="••••••••" required minlength="6">
+            </div>
+            <div>
+              <label for="regName" class="block text-sm font-medium mb-1">Nombre completo</label>
+              <input type="text" id="regName" class="input-field w-full px-4 py-2.5 rounded-lg text-sm" placeholder="Tu Nombre" required>
+            </div>
+            <button type="submit" class="btn-primary w-full py-2.5 rounded-lg font-semibold focus-ring">Crear cuenta</button>
+          </form>
+          <p class="mt-6 text-center text-sm text-muted">¿No tienes cuenta? <button id="switchToRegister" class="font-medium" style="color: var(--accent);">Regístrate</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD MODAL -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="upload-title">
+    <div class="min-h-full flex items-center justify-center p-4">
+      <div class="bg-elevated rounded-2xl shadow-xl w-full max-w-2xl animate-fade-in">
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 id="upload-title" class="text-2xl font-bold font-display">Subir fotos</h2>
+            <button id="closeUpload" class="p-2 rounded-lg btn-ghost hover:bg-[var(--border)] focus-ring" aria-label="Cerrar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <div class="upload-zone rounded-card p-8 text-center" id="dropZone">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-4" style="color: var(--fg-muted);">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p class="text-muted mb-1">Arrastra y suelta tus fotos aquí</p>
+            <p class="text-sm text-muted mb-4">o haz clic para seleccionar</p>
+            <input type="file" id="fileInput" accept="image/*" multiple class="hidden" aria-label="Seleccionar archivos">
+            <button type="button" id="selectFiles" class="btn-primary px-6 py-2 rounded-lg focus-ring">Seleccionar archivos</button>
+          </div>
+          <div id="filePreview" class="mt-6 hidden space-y-3 max-h-60 overflow-y-auto scrollbar-thin">
+            <!-- File previews will be inserted here -->
+          </div>
+          <div class="mt-6 flex gap-3">
+            <button id="cancelUpload" class="btn-ghost flex-1 py-2.5 rounded-lg font-medium focus-ring">Cancelar</button>
+            <button id="confirmUpload" class="btn-primary flex-1 py-2.5 rounded-lg font-semibold focus-ring" disabled>Subir (0)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2" aria-live="polite"></div>
+
+  <script>
+    // ===== MOCKUP INTERACTIONS =====
+
+    // Theme toggle (demo)
+    const themes = ['light', 'dark', 'system'];
+    let currentThemeIndex = 0;
+    document.documentElement.addEventListener('click', (e) => {
+      if (e.target.closest('[data-theme-toggle]')) {
+        currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+        document.documentElement.setAttribute('data-theme', themes[currentThemeIndex]);
+        showToast(`Tema: ${themes[currentThemeIndex]}`, 'info');
+      }
+    });
+
+    // Modal handling
+    const authModal = document.getElementById('authModal');
+    const uploadModal = document.getElementById('uploadModal');
+    const toastContainer = document.getElementById('toastContainer');
+
+    function showModal(modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideModal(modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Auth modal triggers
+    document.querySelectorAll('button').forEach(btn => {
+      if (btn.textContent.includes('Iniciar sesión') || btn.textContent.includes('Registrarse') || btn.textContent.includes('Comenzar') || btn.textContent.includes('Crear mi cuenta')) {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          showModal(authModal);
+        });
+      }
+    });
+
+    // Upload modal trigger
+    document.querySelectorAll('button').forEach(btn => {
+      if (btn.querySelector('svg') && btn.querySelector('svg').getAttribute('viewBox') === '0 0 24 24' && btn.querySelector('line[x1="12"][y1="5"]')) {
+        btn.addEventListener('click', () => showModal(uploadModal));
+      }
+    });
+
+    // Close modals
+    document.getElementById('closeModal')?.addEventListener('click', () => hideModal(authModal));
+    document.getElementById('closeUpload')?.addEventListener('click', () => hideModal(uploadModal));
+    document.getElementById('cancelUpload')?.addEventListener('click', () => hideModal(uploadModal));
+
+    // Click backdrop to close
+    [authModal, uploadModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) hideModal(modal);
+      });
+    });
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('aria-selected', 'false');
+          b.classList.remove('border-[var(--accent)]');
+          b.classList.add('border-transparent', 'text-muted');
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.add('border-[var(--accent)]');
+        btn.classList.remove('border-transparent', 'text-muted');
+
+        const tab = btn.dataset.tab;
+        document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+        document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+        document.getElementById('switchToRegister').textContent = tab === 'login' ? 'Regístrate' : 'Inicia sesión';
+      });
+    });
+
+    // Switch links
+    document.getElementById('switchToRegister')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const tabs = document.querySelectorAll('.tab-btn');
+      tabs[tabs[0].dataset.tab === 'login' ? 1 : 0].click();
+    });
+
+    // Form submissions (mock)
+    document.getElementById('loginForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('¡Bienvenido! (Demo - sin backend real)', 'success');
+      hideModal(authModal);
+    });
+
+    document.getElementById('registerForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Cuenta creada (Demo - sin backend real)', 'success');
+      hideModal(authModal);
+    });
+
+    // File upload handling
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const selectFiles = document.getElementById('selectFiles');
+    const filePreview = document.getElementById('filePreview');
+    const confirmUpload = document.getElementById('confirmUpload');
+    let selectedFiles = [];
+
+    function updateFilePreview() {
+      filePreview.innerHTML = '';
+      if (selectedFiles.length > 0) {
+        filePreview.classList.remove('hidden');
+        selectedFiles.forEach((file, index) => {
+          const url = URL.createObjectURL(file);
+          const div = document.createElement('div');
+          div.className = 'flex items-center gap-3 p-3 bg-[var(--bg)] rounded-lg border border-subtle animate-fade-in';
+          div.innerHTML = `
+            <img src="${url}" alt="${file.name}" class="w-12 h-12 rounded-lg aspect-cover">
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium truncate">${file.name}</p>
+              <p class="text-xs text-muted">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+            </div>
+            <button type="button" class="p-2 rounded-lg btn-ghost text-muted hover:text-red-500" data-index="${index}" aria-label="Eliminar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          `;
+          filePreview.appendChild(div);
+        });
+        // Add remove handlers
+        filePreview.querySelectorAll('button[data-index]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedFiles.splice(parseInt(btn.dataset.index), 1);
+            updateFilePreview();
+          });
+        });
+      } else {
+        filePreview.classList.add('hidden');
+      }
+      confirmUpload.disabled = selectedFiles.length === 0;
+      confirmUpload.textContent = `Subir (${selectedFiles.length})`;
+      dropZone.classList.toggle('active', selectedFiles.length > 0);
+    }
+
+    // Drag and drop
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      }, false);
+    });
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropZone.addEventListener(eventName, () => dropZone.classList.add('active'), false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, () => dropZone.classList.remove('active'), false);
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+      selectedFiles = [...selectedFiles, ...files].slice(0, 10); // Max 10
+      updateFilePreview();
+    }, false);
+
+    selectFiles.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files).filter(f => f.type.startsWith('image/'));
+      selectedFiles = [...selectedFiles, ...files].slice(0, 10);
+      updateFilePreview();
+      fileInput.value = '';
+    });
+
+    confirmUpload.addEventListener('click', () => {
+      showToast(`Subiendo ${selectedFiles.length} foto(s)... (Demo)`, 'info');
+      setTimeout(() => {
+        showToast('¡Fotos subidas con éxito! (Demo)', 'success');
+        selectedFiles = [];
+        updateFilePreview();
+        hideModal(uploadModal);
+      }, 1500);
+    });
+
+    // Like buttons
+    document.querySelectorAll('button[aria-label="Dar like"]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const svg = btn.querySelector('svg');
+        const count = btn.querySelector('span');
+        const isLiked = svg.getAttribute('fill') === 'currentColor';
+
+        if (isLiked) {
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          count.textContent = parseInt(count.textContent) - 1;
+        } else {
+          svg.setAttribute('fill', 'currentColor');
+          svg.setAttribute('stroke', 'none');
+          count.textContent = parseInt(count.textContent) + 1;
+        }
+        btn.classList.add('animate-pulse-ring');
+        setTimeout(() => btn.classList.remove('animate-pulse-ring'), 300);
+      });
+    });
+
+    // Photo card click
+    document.querySelectorAll('.photo-card').forEach(card => {
+      card.addEventListener('click', () => {
+        showToast('Ver foto completa (Demo)', 'info');
+      });
+    });
+
+    // Toast system
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = 'toast px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 min-w-[280px] max-w-[400px] focus-ring';
+
+      const colors = {
+        success: 'bg-green-500 text-white',
+        error: 'bg-red-500 text-white',
+        info: 'bg-[var(--accent)] text-[var(--fg)]',
+        warning: 'bg-yellow-500 text-black'
+      };
+
+      toast.classList.add(colors[type] || colors.info);
+      toast.innerHTML = `
+        <span class="flex-1 text-sm">${message}</span>
+        <button class="p-1 hover:opacity-70" aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      `;
+
+      toast.querySelector('button').addEventListener('click', () => toast.remove());
+      toastContainer.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.animation = 'toast-in 0.3s ease-out reverse';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideModal(authModal);
+        hideModal(uploadModal);
+      }
+      if (e.key === 'u' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        showModal(uploadModal);
+      }
+    });
+
+    // Demo: Theme toggle button (hidden in UI but works with T key)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 't' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+        document.documentElement.setAttribute('data-theme', themes[currentThemeIndex]);
+        showToast(`Tema: ${themes[currentThemeIndex]}`, 'info');
+      }
+    });
+
+    console.log('🎨 KGR.Pictures Mockup cargado');
+    console.log('💡 Atajos: Ctrl+U = Subir fotos, Ctrl+T = Cambiar tema, Escape = Cerrar modales');
+    console.log('🔧 Esto es un mockup estático - las interacciones son solo demostración');
+  </script>
+</body>
+</html>
